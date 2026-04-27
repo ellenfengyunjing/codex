@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id        String   @id
+  name      String
+  type      String
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Task {
+  id             String   @id
+  name           String
+  status         String
+  agentId        String
+  inputJson      String
+  outputJson     String?
+  requiresReview Boolean  @default(true)
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  createdAt      DateTime @default(now())
+}
+
+model Report {
+  id            String   @id
+  date          String
+  summaryJson   String
+  opportunityJson String
+  createdAt     DateTime @default(now())
+}
